@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>California Snow Day Calculator - Closing Tomorrow</title>
+    <meta
+      name="description"
+      content="Enter a California ZIP code in this snow day calculator to see tomorrow's school closing and delay chances from the hourly snow, temperature, and wind forecast."
+    />
+    <link rel="canonical" href="https://YOURDOMAIN.com/snow-day-calculator/california/" />
+    <link rel="stylesheet" href="../../assets/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "California Snow Day Calculator",
+            "url": "https://YOURDOMAIN.com/snow-day-calculator/california/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "All",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How is the California snow day chance calculated?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Tomorrow's hourly snowfall, overnight low, and wind are scored, then adjusted for school type and snow days already used. A California ZIP uses the default state factor. Sierra and mountain forecasts still move the score through inches, cold, and wind; a Los Angeles ZIP with no snow stays near zero."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is this snow day calculator accurate for California schools?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It is a forecast-based estimate. Mountain districts close for road closures and chain controls. Coastal and valley districts almost never do. The ZIP picks the point; it cannot see a pass closure two canyons over. Watch the district alert."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What time do California schools announce snow days?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sierra and foothill districts often post the night before when Caltrans already has chain controls on the pass. Others wait until 5am to 6am. Use the district app or text list, not a statewide ticker."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does a delay count as a snow day in California?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Usually no. A delayed start keeps the day on the calendar after overnight plowing or a late bus run. A snow day cancels instruction. This calculator reports both because foothill mornings often land on a delay."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I check a ZIP outside California on this page?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The ZIP lookup sets the city, state, and coordinates. This page defaults to California scoring if a state code is missing, but a New York ZIP still uses New York weather and New York's 1.05 factor."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body data-state="CA">
+    <div class="wrap">
+      <header class="site-header">
+        <h1>California Snow Day Calculator</h1>
+        <p>Check a California ZIP for tomorrow’s closing and delay chances. The Sierra and the coast are not the same winter.</p>
+      </header>
+
+      <section class="calc-section" aria-label="California snow day calculator">
+        <form id="snow-form" class="calc-card" action="#" method="get">
+          <div class="field">
+            <label for="zip">ZIP code</label>
+            <input
+              id="zip"
+              name="zip"
+              type="text"
+              inputmode="numeric"
+              autocomplete="postal-code"
+              maxlength="5"
+              pattern="[0-9]{5}"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="school-type">School type</label>
+            <select id="school-type" name="school-type">
+              <option value="rural">Rural</option>
+              <option value="public" selected>Public</option>
+              <option value="urban">Urban</option>
+              <option value="private">Private</option>
+              <option value="boarding">Boarding</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="snow-days-used">Snow days used this year</label>
+            <input
+              id="snow-days-used"
+              name="snow-days-used"
+              type="number"
+              min="0"
+              max="15"
+              value="0"
+              step="1"
+            />
+          </div>
+          <button class="btn" id="submit-btn" type="submit">Check chance</button>
+        </form>
+        <div id="result" class="result is-empty" aria-live="polite">
+          <p class="result-placeholder">Tomorrow’s closing and delay chances will show up here.</p>
+        </div>
+      </section>
+
+      <section class="section prose">
+        <h2>California snow days are a mountain problem</h2>
+        <p>
+          A 90210 ZIP and a 96150 ZIP share a state and almost no weather. Los Angeles Unified
+          does not build a calendar around snow. South Lake Tahoe, Truckee, and the high passes
+          into the northern Sierra do: chain controls, black ice on two-lane county roads, and
+          buses that cannot climb a grade. This California snow day calculator uses the hourly
+          forecast at your ZIP. It does not average the state.
+        </p>
+        <p>
+          Rural mountain districts close first. Urban and coastal public schools barely move.
+          Private and boarding campuses in the mountains make their own call, often earlier than
+          the unified district down the hill. California is not in the special state-factor table,
+          so a CA ZIP uses the default 1.0. The inches, cold, and wind still do the work — a
+          Tahoe storm will show it; a San Diego morning will not.
+        </p>
+        <p>
+          Enter any five-digit U.S. ZIP. A 96150 code is scored as California. A 100xx code is
+          scored as New York even if you started here. Refresh the district site before you trust
+          the percentage.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">California snow day calculator FAQ</h2>
+        <div class="faq">
+          <details>
+            <summary>How is the California snow day chance calculated?</summary>
+            <p>
+              Tomorrow's hourly snowfall, overnight low, and wind are scored, then adjusted for
+              school type and snow days already used. A California ZIP uses the default state
+              factor. Sierra and mountain forecasts still move the score through inches, cold,
+              and wind; a Los Angeles ZIP with no snow stays near zero.
+            </p>
+          </details>
+          <details>
+            <summary>Is this snow day calculator accurate for California schools?</summary>
+            <p>
+              It is a forecast-based estimate. Mountain districts close for road closures and
+              chain controls. Coastal and valley districts almost never do. The ZIP picks the
+              point; it cannot see a pass closure two canyons over. Watch the district alert.
+            </p>
+          </details>
+          <details>
+            <summary>What time do California schools announce snow days?</summary>
+            <p>
+              Sierra and foothill districts often post the night before when Caltrans already
+              has chain controls on the pass. Others wait until 5am to 6am. Use the district
+              app or text list, not a statewide ticker.
+            </p>
+          </details>
+          <details>
+            <summary>Does a delay count as a snow day in California?</summary>
+            <p>
+              Usually no. A delayed start keeps the day on the calendar after overnight plowing
+              or a late bus run. A snow day cancels instruction. This calculator reports both
+              because foothill mornings often land on a delay.
+            </p>
+          </details>
+          <details>
+            <summary>Can I check a ZIP outside California on this page?</summary>
+            <p>
+              Yes. The ZIP lookup sets the city, state, and coordinates. This page defaults to
+              California scoring if a state code is missing, but a New York ZIP still uses New
+              York weather and New York's 1.05 factor.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p class="footer-heading">State calculators</p>
+        <ul class="footer-links">
+          <li><a href="../../">Snow day calculator</a></li>
+          <li><a href="../texas/">Texas snow day calculator</a></li>
+          <li><a href="../ny/">New York snow day calculator</a></li>
+          <li><a href="./">California snow day calculator</a></li>
+        </ul>
+        <p class="footer-heading">More</p>
+        <ul class="footer-links">
+          <li><a href="../../snow-day-probability-calculator/">Snow day probability calculator</a></li>
+          <li><a href="../../snowfall-calculator/">Snowfall calculator</a></li>
+          <li><a href="../../how-does-a-snow-day-calculator-work/">How does a snow day calculator work</a></li>
+        </ul>
+        <p class="footer-copy">Free snow day calculator. Not affiliated with any California district.</p>
+      </footer>
+    </div>
+    <script src="../../assets/app.js"></script>
+  </body>
+</html>

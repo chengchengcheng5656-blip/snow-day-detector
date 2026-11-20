@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- CHANGE 1: title (50–60 chars, must include "snow day calculator"), meta description (120–160), canonical, JSON-LD name + url. H1 is in the header below. -->
+    <title>Texas Snow Day Calculator - Closing Chance Tomorrow</title>
+    <meta
+      name="description"
+      content="Enter a Texas ZIP code in this snow day calculator to see tomorrow's school closing and delay chances from the hourly snow, temperature, and wind forecast."
+    />
+    <link rel="canonical" href="https://YOURDOMAIN.com/snow-day-calculator/texas/" />
+    <link rel="stylesheet" href="../../assets/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Texas Snow Day Calculator",
+            "url": "https://YOURDOMAIN.com/snow-day-calculator/texas/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "All",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How is the Texas snow day chance calculated?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Tomorrow's hourly snowfall, overnight low, and wind are scored, then adjusted for school type and snow days already used. A Texas ZIP uses the default state factor. Ice still shows up in the temperature term, so a glaze event with little accumulation can raise the delay chance even when the inch total is small."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is this snow day calculator accurate for Texas schools?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It is a forecast-based estimate. Texas districts often shut down for glaze ice with little accumulation, and two campuses in the same city can split if one sits on a hill. Watch your ISD alert. A high percentage is not a cancellation."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What time do Texas schools announce snow days?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Many Texas ISDs post between 5am and 6am, after TxDOT and local police report on overpasses. Ice events are sometimes called the night before. Use the district app or text list, not a national ticker."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does a delay count as a snow day in Texas?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Usually no. A delayed start is meant to let the sun and salt take the ice off main roads. A snow day or bad-weather day takes instruction off the calendar. This calculator reports both because Texas mornings often land on a delay rather than a full close."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I check a ZIP outside Texas on this page?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The ZIP lookup sets the city, state, and coordinates. This page defaults to Texas scoring if a state code is missing, but a New York ZIP still uses New York weather and New York's state factor."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <!-- CHANGE 2: two-letter USPS code. app.js uses this as the default state factor when the ZIP payload has no abbreviation. -->
+  <body data-state="TX">
+    <div class="wrap">
+      <header class="site-header">
+        <!-- CHANGE 1 continued: single H1 = "{State} Snow Day Calculator" -->
+        <h1>Texas Snow Day Calculator</h1>
+        <p>Check a Texas ZIP for tomorrow’s closing and delay chances. Ice counts, not just inches.</p>
+      </header>
+
+      <section class="calc-section" aria-label="Texas snow day calculator">
+        <form id="snow-form" class="calc-card" action="#" method="get">
+          <div class="field">
+            <label for="zip">ZIP code</label>
+            <input
+              id="zip"
+              name="zip"
+              type="text"
+              inputmode="numeric"
+              autocomplete="postal-code"
+              maxlength="5"
+              pattern="[0-9]{5}"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="school-type">School type</label>
+            <select id="school-type" name="school-type">
+              <option value="rural">Rural</option>
+              <option value="public" selected>Public</option>
+              <option value="urban">Urban</option>
+              <option value="private">Private</option>
+              <option value="boarding">Boarding</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="snow-days-used">Snow days used this year</label>
+            <input
+              id="snow-days-used"
+              name="snow-days-used"
+              type="number"
+              min="0"
+              max="15"
+              value="0"
+              step="1"
+            />
+          </div>
+          <button class="btn" id="submit-btn" type="submit">Check chance</button>
+        </form>
+        <div id="result" class="result is-empty" aria-live="polite">
+          <p class="result-placeholder">Tomorrow’s closing and delay chances will show up here.</p>
+        </div>
+      </section>
+
+      <!-- CHANGE 3: folder slug + every visible "Texas"/"texas" string: lead, H2, FAQ (must match JSON-LD), footer current-page link. Do not copy JS. Do not retune the algorithm. -->
+      <section class="section prose">
+        <h2>Snow days in Texas are usually ice days</h2>
+        <p>
+          A Panhandle ranch road and a Houston feeder do not share a winter. Amarillo can take a
+          few inches and still run buses. Austin and Dallas-Fort Worth more often cancel on a
+          coating of ice that never makes a pretty radar blob. This Texas snow day calculator still
+          starts from hourly snowfall, temperature, and wind, because those three decide whether
+          that coating sticks. It does not pretend Texas has Maine’s plow fleet.
+        </p>
+        <p>
+          Rural ISDs close first. Long dirt roads, student drivers, and diesel that gels in a
+          sudden Arctic slide all show up before an urban campus with treated arterials. Private
+          schools set their own bar; some stay open for families who still have to get to work.
+          If your district has already used several bad-weather days, the next call gets slower.
+        </p>
+        <p>
+          Enter any five-digit U.S. ZIP. A 787xx code is scored as Texas. A 100xx code is scored
+          as New York even though you started on this page. The number is a watch-the-ISD-site
+          signal, not TEA policy and not your superintendent’s 5:40am email.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Texas snow day calculator FAQ</h2>
+        <div class="faq">
+          <details>
+            <summary>How is the Texas snow day chance calculated?</summary>
+            <p>
+              Tomorrow's hourly snowfall, overnight low, and wind are scored, then adjusted for
+              school type and snow days already used. A Texas ZIP uses the default state factor.
+              Ice still shows up in the temperature term, so a glaze event with little
+              accumulation can raise the delay chance even when the inch total is small.
+            </p>
+          </details>
+          <details>
+            <summary>Is this snow day calculator accurate for Texas schools?</summary>
+            <p>
+              It is a forecast-based estimate. Texas districts often shut down for glaze ice with
+              little accumulation, and two campuses in the same city can split if one sits on a
+              hill. Watch your ISD alert. A high percentage is not a cancellation.
+            </p>
+          </details>
+          <details>
+            <summary>What time do Texas schools announce snow days?</summary>
+            <p>
+              Many Texas ISDs post between 5am and 6am, after TxDOT and local police report on
+              overpasses. Ice events are sometimes called the night before. Use the district app
+              or text list, not a national ticker.
+            </p>
+          </details>
+          <details>
+            <summary>Does a delay count as a snow day in Texas?</summary>
+            <p>
+              Usually no. A delayed start is meant to let the sun and salt take the ice off main
+              roads. A snow day or bad-weather day takes instruction off the calendar. This
+              calculator reports both because Texas mornings often land on a delay rather than a
+              full close.
+            </p>
+          </details>
+          <details>
+            <summary>Can I check a ZIP outside Texas on this page?</summary>
+            <p>
+              Yes. The ZIP lookup sets the city, state, and coordinates. This page defaults to
+              Texas scoring if a state code is missing, but a New York ZIP still uses New York
+              weather and New York's state factor.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p class="footer-heading">State calculators</p>
+        <ul class="footer-links">
+          <li><a href="../../">Snow day calculator</a></li>
+          <li><a href="./">Texas snow day calculator</a></li>
+          <li><a href="../ny/">New York snow day calculator</a></li>
+          <li><a href="../california/">California snow day calculator</a></li>
+        </ul>
+        <p class="footer-heading">More</p>
+        <ul class="footer-links">
+          <li><a href="../../snow-day-probability-calculator/">Snow day probability calculator</a></li>
+          <li><a href="../../snowfall-calculator/">Snowfall calculator</a></li>
+          <li><a href="../../how-does-a-snow-day-calculator-work/">How does a snow day calculator work</a></li>
+        </ul>
+        <p class="footer-copy">Free snow day calculator. Not affiliated with any Texas ISD.</p>
+      </footer>
+    </div>
+    <script src="../../assets/app.js"></script>
+  </body>
+</html>

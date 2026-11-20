@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snow Day Calculator - Probability of School Closing</title>
+    <meta
+      name="description"
+      content="Use this snow day probability calculator: enter a ZIP code to see tomorrow's school closing and delay chances from hourly snowfall, temperature, and wind."
+    />
+    <link rel="canonical" href="https://YOURDOMAIN.com/snow-day-probability-calculator/" />
+    <link rel="stylesheet" href="../assets/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Snow Day Probability Calculator",
+            "url": "https://YOURDOMAIN.com/snow-day-probability-calculator/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "All",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How is snow day probability calculated?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The snow day calculator turns tomorrow's hourly snowfall, low temperature, and wind into a score, then multiplies by a state factor and a school-type factor. Snow days already used this year shave a few points off. The result is clamped so closing chance never prints above 97%."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why isn't the probability 100%?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Districts surprise the model. A 97% cap is deliberate: even a heavy band can miss your bus compound, and a superintendent can keep buildings open to save a calendar day. Treat a high number as 'set an earlier alarm,' not as a cancellation."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What time do schools announce snow days?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Many districts post a closing or delay between 5am and 6am. Some rural systems decide the night before. Check your district site or text alert."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does a delay count as a snow day?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Usually no. Delay chance is a separate percentage, often higher than the closing chance, because light snow and bitter cold are enough for a late start without taking the day off the calendar."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site-header">
+        <h1>Snow Day Probability Calculator</h1>
+        <p>Enter a ZIP code for a closing probability and a delay probability — two numbers, not a yes/no.</p>
+      </header>
+
+      <section class="calc-section" aria-label="Snow day probability calculator">
+        <form id="snow-form" class="calc-card" action="#" method="get">
+          <div class="field">
+            <label for="zip">ZIP code</label>
+            <input
+              id="zip"
+              name="zip"
+              type="text"
+              inputmode="numeric"
+              autocomplete="postal-code"
+              maxlength="5"
+              pattern="[0-9]{5}"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="school-type">School type</label>
+            <select id="school-type" name="school-type">
+              <option value="rural">Rural</option>
+              <option value="public" selected>Public</option>
+              <option value="urban">Urban</option>
+              <option value="private">Private</option>
+              <option value="boarding">Boarding</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="snow-days-used">Snow days used this year</label>
+            <input
+              id="snow-days-used"
+              name="snow-days-used"
+              type="number"
+              min="0"
+              max="15"
+              value="0"
+              step="1"
+            />
+          </div>
+          <button class="btn" id="submit-btn" type="submit">Check chance</button>
+        </form>
+        <div id="result" class="result is-empty" aria-live="polite">
+          <p class="result-placeholder">Tomorrow’s closing and delay chances will show up here.</p>
+        </div>
+      </section>
+
+      <section class="section prose">
+        <h2>Probability, not a coin flip</h2>
+        <p>
+          A snow day calculator that only says “yes” or “no” is lying. Superintendents sit on a
+          mix of inches, ice, wind, bus mileage, and leftover calendar days. This snow day
+          probability calculator prints two percentages: chance of a full closing, and chance of
+          a delayed start. Delay is capped so it cannot run more than 30 points above closing,
+          and closing itself never prints above 97%.
+        </p>
+        <p>
+          Read the bands the way the copy under the numbers does. Under 30% means most buildings
+          stay open. The middle band means you should actually watch the district feed. Above 70%
+          is the morning a lot of systems have already written the 6am post for. Zero means the
+          hourly forecast has nothing that looks like a closure — usually no snow at all.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Snow day probability FAQ</h2>
+        <div class="faq">
+          <details>
+            <summary>How is snow day probability calculated?</summary>
+            <p>
+              The snow day calculator turns tomorrow's hourly snowfall, low temperature, and wind
+              into a score, then multiplies by a state factor and a school-type factor. Snow days
+              already used this year shave a few points off. The result is clamped so closing
+              chance never prints above 97%.
+            </p>
+          </details>
+          <details>
+            <summary>Why isn't the probability 100%?</summary>
+            <p>
+              Districts surprise the model. A 97% cap is deliberate: even a heavy band can miss
+              your bus compound, and a superintendent can keep buildings open to save a calendar
+              day. Treat a high number as "set an earlier alarm," not as a cancellation.
+            </p>
+          </details>
+          <details>
+            <summary>What time do schools announce snow days?</summary>
+            <p>
+              Many districts post a closing or delay between 5am and 6am. Some rural systems
+              decide the night before. Check your district site or text alert.
+            </p>
+          </details>
+          <details>
+            <summary>Does a delay count as a snow day?</summary>
+            <p>
+              Usually no. Delay chance is a separate percentage, often higher than the closing
+              chance, because light snow and bitter cold are enough for a late start without
+              taking the day off the calendar.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p class="footer-heading">State calculators</p>
+        <ul class="footer-links">
+          <li><a href="../">Snow day calculator</a></li>
+          <li><a href="../snow-day-calculator/texas/">Texas snow day calculator</a></li>
+          <li><a href="../snow-day-calculator/ny/">New York snow day calculator</a></li>
+          <li><a href="../snow-day-calculator/california/">California snow day calculator</a></li>
+        </ul>
+        <p class="footer-heading">More</p>
+        <ul class="footer-links">
+          <li><a href="./">Snow day probability calculator</a></li>
+          <li><a href="../snowfall-calculator/">Snowfall calculator</a></li>
+          <li><a href="../how-does-a-snow-day-calculator-work/">How does a snow day calculator work</a></li>
+        </ul>
+        <p class="footer-copy">Free snow day calculator. Not affiliated with any school district.</p>
+      </footer>
+    </div>
+    <script src="../assets/app.js"></script>
+  </body>
+</html>

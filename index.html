@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snow Day Calculator - Chance of School Closing Tomorrow</title>
+    <meta
+      name="description"
+      content="Enter a U.S. ZIP code in this snow day calculator to see tomorrow's school closing and delay chances from the hourly snow, temperature, and wind forecast."
+    />
+    <link rel="canonical" href="https://YOURDOMAIN.com/" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Snow Day Calculator",
+            "url": "https://YOURDOMAIN.com/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "All",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How is the snow day chance calculated?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The calculator totals tomorrow's hourly snowfall, then adjusts for overnight low temperature and wind. It applies a state factor (places that rarely see snow close more readily) and a school-type factor, then subtracts a small penalty if several snow days have already been used."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is this snow day calculator accurate?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It is an estimate, not a district decision. Superintendents weigh bus routes, staff commuting, and remaining calendar days, which no public forecast fully captures. Treat a high percentage as a reason to watch the official announcement, not as a guarantee."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What time do schools announce snow days?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Many districts post a closing or delay between 5am and 6am, after road crews and weather updates come in. Some rural systems decide the night before. Check your district site, app, or text alert rather than waiting for a TV crawl."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does a delay count as a snow day?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Usually no. A two-hour delay keeps the day on the calendar and is used when roads should be passable after morning plowing. A snow day cancels instruction. This tool reports both chances because light snow and bitter cold often produce delays rather than full closings."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the calculator work for every U.S. ZIP code?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Enter any five-digit U.S. ZIP. Location comes from that ZIP, not from the page you started on, so a Texas page still works for a New York code. If a ZIP is not in the lookup database, you will get an error instead of a guess."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site-header">
+        <h1>Snow Day Calculator</h1>
+        <p>Enter a ZIP code to see the chance school closes or starts late tomorrow.</p>
+      </header>
+
+      <section class="calc-section" aria-label="Snow day calculator">
+        <form id="snow-form" class="calc-card" action="#" method="get">
+          <div class="field">
+            <label for="zip">ZIP code</label>
+            <input
+              id="zip"
+              name="zip"
+              type="text"
+              inputmode="numeric"
+              autocomplete="postal-code"
+              maxlength="5"
+              pattern="[0-9]{5}"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="school-type">School type</label>
+            <select id="school-type" name="school-type">
+              <option value="rural">Rural</option>
+              <option value="public" selected>Public</option>
+              <option value="urban">Urban</option>
+              <option value="private">Private</option>
+              <option value="boarding">Boarding</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="snow-days-used">Snow days used this year</label>
+            <input
+              id="snow-days-used"
+              name="snow-days-used"
+              type="number"
+              min="0"
+              max="15"
+              value="0"
+              step="1"
+            />
+          </div>
+          <button class="btn" id="submit-btn" type="submit">Check chance</button>
+        </form>
+        <div id="result" class="result is-empty" aria-live="polite">
+          <p class="result-placeholder">Tomorrow’s closing and delay chances will show up here.</p>
+        </div>
+      </section>
+
+      <section class="section prose">
+        <h2>How this snow day calculator works</h2>
+        <p>
+          Superintendents do not wait for a round number of inches on the evening news. They look at
+          the overnight band, what the roads will be at bus time, and whether the district can still
+          afford a lost instructional day. This tool follows that same order. You give a five-digit
+          ZIP. The ZIP becomes a point on the map. The forecast for that point is pulled in hourly
+          chunks for the next three days, and tomorrow is scored on its own — not as a vague
+          “wintry mix” label.
+        </p>
+        <p>
+          Five things move the percentage. First is snowfall itself: a dusting is noise; several
+          inches during the commute is not. Second is temperature. Near freezing, snow is wet and
+          slick. Well below that, diesel buses struggle and untreated side roads stay glazed.
+          Third is wind, which drifts snow back onto plowed lanes and cuts visibility on rural
+          routes. Fourth is the school. A rural public system covering thirty miles of township
+          roads will close sooner than a city campus where most students walk or ride transit. A
+          boarding school with students already on site barely moves. Fifth is local habit. A
+          district in Maine has the plows, the budget, and the parent expectations to keep going
+          through a storm that would empty a calendar in a state that sees one ice event a year.
+          If the district has already burned several snow days, that last unused day gets guarded.
+        </p>
+        <p>
+          The number you see is still not the announcement. Two towns that share a forecast often
+          split: one closes because the high school sits on a ridge, the other delays two hours
+          because the highway is already bare. Charter and private schools set their own bar.
+          Counties that share buses with a neighboring district may wait for that call. Use the
+          percentage to decide whether to set an earlier alarm and to refresh the district site
+          before 6am. Do not use it to skip packing the backpack.
+        </p>
+        <p>
+          Delay chance is listed separately because that is how most borderline mornings resolve.
+          Roads that are a mess at 5am are often driveable by 9am after a pass of salt. Full
+          cancellation is the rarer, heavier call. If the tool shows a modest closing chance and a
+          higher delay chance, that is the intended reading: plan on a late start more than a day
+          on the couch.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Snow day calculator FAQ</h2>
+        <div class="faq">
+          <details>
+            <summary>How is the snow day chance calculated?</summary>
+            <p>
+              The calculator totals tomorrow's hourly snowfall, then adjusts for overnight low
+              temperature and wind. It applies a state factor (places that rarely see snow close
+              more readily) and a school-type factor, then subtracts a small penalty if several
+              snow days have already been used.
+            </p>
+          </details>
+          <details>
+            <summary>Is this snow day calculator accurate?</summary>
+            <p>
+              It is an estimate, not a district decision. Superintendents weigh bus routes, staff
+              commuting, and remaining calendar days, which no public forecast fully captures.
+              Treat a high percentage as a reason to watch the official announcement, not as a
+              guarantee.
+            </p>
+          </details>
+          <details>
+            <summary>What time do schools announce snow days?</summary>
+            <p>
+              Many districts post a closing or delay between 5am and 6am, after road crews and
+              weather updates come in. Some rural systems decide the night before. Check your
+              district site, app, or text alert rather than waiting for a TV crawl.
+            </p>
+          </details>
+          <details>
+            <summary>Does a delay count as a snow day?</summary>
+            <p>
+              Usually no. A two-hour delay keeps the day on the calendar and is used when roads
+              should be passable after morning plowing. A snow day cancels instruction. This tool
+              reports both chances because light snow and bitter cold often produce delays rather
+              than full closings.
+            </p>
+          </details>
+          <details>
+            <summary>Does the calculator work for every U.S. ZIP code?</summary>
+            <p>
+              Yes. Enter any five-digit U.S. ZIP. Location comes from that ZIP, not from the page
+              you started on, so a Texas page still works for a New York code. If a ZIP is not in
+              the lookup database, you will get an error instead of a guess.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p class="footer-heading">State calculators</p>
+        <ul class="footer-links">
+          <li><a href="snow-day-calculator/texas/">Texas snow day calculator</a></li>
+          <li><a href="snow-day-calculator/ny/">New York snow day calculator</a></li>
+          <li><a href="snow-day-calculator/california/">California snow day calculator</a></li>
+        </ul>
+        <p class="footer-heading">More</p>
+        <ul class="footer-links">
+          <li><a href="snow-day-probability-calculator/">Snow day probability calculator</a></li>
+          <li><a href="snowfall-calculator/">Snowfall calculator</a></li>
+          <li><a href="how-does-a-snow-day-calculator-work/">How does a snow day calculator work</a></li>
+        </ul>
+        <p class="footer-copy">Free snow day calculator. Not affiliated with any school district.</p>
+      </footer>
+    </div>
+    <script src="assets/app.js"></script>
+  </body>
+</html>

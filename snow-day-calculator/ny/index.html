@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>New York Snow Day Calculator - Closing Chance Tomorrow</title>
+    <meta
+      name="description"
+      content="Enter a New York ZIP code in this snow day calculator to see tomorrow's school closing and delay chances from the hourly snow, temperature, and wind forecast."
+    />
+    <link rel="canonical" href="https://YOURDOMAIN.com/snow-day-calculator/ny/" />
+    <link rel="stylesheet" href="../../assets/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "New York Snow Day Calculator",
+            "url": "https://YOURDOMAIN.com/snow-day-calculator/ny/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "All",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How is the New York snow day chance calculated?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Tomorrow's hourly snowfall, overnight low, and wind are scored, then adjusted for school type and snow days already used. A New York ZIP uses a 1.05 state factor, slightly above the default, so the same storm scores a bit higher here than in a state with no listed factor."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is this snow day calculator accurate for New York schools?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It is a forecast-based estimate. NYC public schools almost never close for ordinary snow. A Finger Lakes or North Country district with lake-effect bands and long bus runs will. The ZIP picks the forecast point; it cannot see your hill or your BOCES contract. Watch the district alert."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What time do New York schools announce snow days?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Suburban and upstate districts often post between 5am and 6am. NYC DOE, when it moves at all, uses the city alert system and local TV. Lake-effect nights are sometimes called the evening before. Use the district app or text list."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does a delay count as a snow day in New York?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Usually no. A delayed start keeps the day on the calendar after overnight plowing. A snow day cancels instruction. This calculator reports both because many New York mornings land on a one- or two-hour delay rather than a full close."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I check a ZIP outside New York on this page?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The ZIP lookup sets the city, state, and coordinates. This page defaults to New York scoring if a state code is missing, but a Texas ZIP still uses Texas weather and the default Texas factor."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body data-state="NY">
+    <div class="wrap">
+      <header class="site-header">
+        <h1>New York Snow Day Calculator</h1>
+        <p>Check a New York ZIP for tomorrow’s closing and delay chances. City and lake-effect winters are not the same call.</p>
+      </header>
+
+      <section class="calc-section" aria-label="New York snow day calculator">
+        <form id="snow-form" class="calc-card" action="#" method="get">
+          <div class="field">
+            <label for="zip">ZIP code</label>
+            <input
+              id="zip"
+              name="zip"
+              type="text"
+              inputmode="numeric"
+              autocomplete="postal-code"
+              maxlength="5"
+              pattern="[0-9]{5}"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="school-type">School type</label>
+            <select id="school-type" name="school-type">
+              <option value="rural">Rural</option>
+              <option value="public" selected>Public</option>
+              <option value="urban">Urban</option>
+              <option value="private">Private</option>
+              <option value="boarding">Boarding</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="snow-days-used">Snow days used this year</label>
+            <input
+              id="snow-days-used"
+              name="snow-days-used"
+              type="number"
+              min="0"
+              max="15"
+              value="0"
+              step="1"
+            />
+          </div>
+          <button class="btn" id="submit-btn" type="submit">Check chance</button>
+        </form>
+        <div id="result" class="result is-empty" aria-live="polite">
+          <p class="result-placeholder">Tomorrow’s closing and delay chances will show up here.</p>
+        </div>
+      </section>
+
+      <section class="section prose">
+        <h2>New York snow days depend on which New York you mean</h2>
+        <p>
+          A 10021 ZIP and a 14701 ZIP can share a state line and nothing else. Manhattan schools
+          sit on salted avenues and a subway system that keeps moving in storms that bury a
+          Chautauqua driveway. Buffalo and the Tug Hill get lake-effect bands that dump a foot on
+          one town and leave the next one dry. This New York snow day calculator takes the hourly
+          forecast at your ZIP, not a statewide headline.
+        </p>
+        <p>
+          Rural districts close first: long bus runs, student drivers, and wind that drifts the
+          lane shut after the plow has already passed. Urban public schools, especially NYC, set
+          a high bar. Private and boarding campuses make their own call. If several snow days are
+          already gone, the next unused day is guarded. A New York ZIP is scored with a 1.05
+          state factor — a small bump over the default, not a promise that the DOE will blink.
+        </p>
+        <p>
+          Enter any five-digit U.S. ZIP. A 142xx code is scored as New York. A 752xx code is
+          scored as Texas even though you started here. The percentage is a reason to refresh the
+          district site before 6am, not a substitute for it.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">New York snow day calculator FAQ</h2>
+        <div class="faq">
+          <details>
+            <summary>How is the New York snow day chance calculated?</summary>
+            <p>
+              Tomorrow's hourly snowfall, overnight low, and wind are scored, then adjusted for
+              school type and snow days already used. A New York ZIP uses a 1.05 state factor,
+              slightly above the default, so the same storm scores a bit higher here than in a
+              state with no listed factor.
+            </p>
+          </details>
+          <details>
+            <summary>Is this snow day calculator accurate for New York schools?</summary>
+            <p>
+              It is a forecast-based estimate. NYC public schools almost never close for ordinary
+              snow. A Finger Lakes or North Country district with lake-effect bands and long bus
+              runs will. The ZIP picks the forecast point; it cannot see your hill or your BOCES
+              contract. Watch the district alert.
+            </p>
+          </details>
+          <details>
+            <summary>What time do New York schools announce snow days?</summary>
+            <p>
+              Suburban and upstate districts often post between 5am and 6am. NYC DOE, when it
+              moves at all, uses the city alert system and local TV. Lake-effect nights are
+              sometimes called the evening before. Use the district app or text list.
+            </p>
+          </details>
+          <details>
+            <summary>Does a delay count as a snow day in New York?</summary>
+            <p>
+              Usually no. A delayed start keeps the day on the calendar after overnight plowing.
+              A snow day cancels instruction. This calculator reports both because many New York
+              mornings land on a one- or two-hour delay rather than a full close.
+            </p>
+          </details>
+          <details>
+            <summary>Can I check a ZIP outside New York on this page?</summary>
+            <p>
+              Yes. The ZIP lookup sets the city, state, and coordinates. This page defaults to
+              New York scoring if a state code is missing, but a Texas ZIP still uses Texas
+              weather and the default Texas factor.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p class="footer-heading">State calculators</p>
+        <ul class="footer-links">
+          <li><a href="../../">Snow day calculator</a></li>
+          <li><a href="../texas/">Texas snow day calculator</a></li>
+          <li><a href="./">New York snow day calculator</a></li>
+          <li><a href="../california/">California snow day calculator</a></li>
+        </ul>
+        <p class="footer-heading">More</p>
+        <ul class="footer-links">
+          <li><a href="../../snow-day-probability-calculator/">Snow day probability calculator</a></li>
+          <li><a href="../../snowfall-calculator/">Snowfall calculator</a></li>
+          <li><a href="../../how-does-a-snow-day-calculator-work/">How does a snow day calculator work</a></li>
+        </ul>
+        <p class="footer-copy">Free snow day calculator. Not affiliated with NYC DOE or any New York district.</p>
+      </footer>
+    </div>
+    <script src="../../assets/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snowfall Calculator - Snow Day Calculator Forecast</title>
+    <meta
+      name="description"
+      content="Snowfall calculator plus snow day calculator: enter a ZIP to see tomorrow's inches, then the chance schools close or delay from snow, temperature, and wind."
+    />
+    <link rel="canonical" href="https://YOURDOMAIN.com/snowfall-calculator/" />
+    <link rel="stylesheet" href="../assets/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Snowfall Calculator",
+            "url": "https://YOURDOMAIN.com/snowfall-calculator/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "All",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How is snowfall calculated here?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The forecast's hourly snowfall for tomorrow is added up and shown in inches. The snow day calculator then uses that total with overnight low (°F) and wind (mph) to score closing and delay chances."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is this snow day calculator accurate?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Inches alone do not close school. Two inches of powder on a salted city street is not two inches of ice on a township road. Use the inch line as context under the percentages, then wait for the district."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What time do schools announce snow days?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Many districts post between 5am and 6am, after they see what actually stuck overnight — not just the snowfall map from the evening news."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does a delay count as a snow day?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Usually no. A couple of inches plus a cold commute more often produces a delayed start than a full cancellation. That is why delay chance is listed next to closing chance."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site-header">
+        <h1>Snowfall Calculator</h1>
+        <p>Tomorrow’s forecast snowfall in inches, then a snow day calculator reading for your ZIP.</p>
+      </header>
+
+      <section class="calc-section" aria-label="Snowfall calculator">
+        <form id="snow-form" class="calc-card" action="#" method="get">
+          <div class="field">
+            <label for="zip">ZIP code</label>
+            <input
+              id="zip"
+              name="zip"
+              type="text"
+              inputmode="numeric"
+              autocomplete="postal-code"
+              maxlength="5"
+              pattern="[0-9]{5}"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="school-type">School type</label>
+            <select id="school-type" name="school-type">
+              <option value="rural">Rural</option>
+              <option value="public" selected>Public</option>
+              <option value="urban">Urban</option>
+              <option value="private">Private</option>
+              <option value="boarding">Boarding</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="snow-days-used">Snow days used this year</label>
+            <input
+              id="snow-days-used"
+              name="snow-days-used"
+              type="number"
+              min="0"
+              max="15"
+              value="0"
+              step="1"
+            />
+          </div>
+          <button class="btn" id="submit-btn" type="submit">Check chance</button>
+        </form>
+        <div id="result" class="result is-empty" aria-live="polite">
+          <p class="result-placeholder">Tomorrow’s snowfall inches and closing chances will show up here.</p>
+        </div>
+      </section>
+
+      <section class="section prose">
+        <h2>Inches are the start of the call, not the call</h2>
+        <p>
+          Radar graphics talk in ranges. Superintendents talk in what will be on the road at
+          5:30am. This snowfall calculator adds tomorrow’s hourly snow into one inch total for
+          your ZIP, then runs the same snow day calculator as the rest of the site: temperature
+          in °F, wind in mph, school type, and how many snow days you have already spent.
+        </p>
+        <p>
+          A dusting under half an inch barely moves the score. Two inches starts to matter for
+          delays. Four, eight, fifteen are the steps where closing chance jumps. Wind that
+          drifts a two-inch event can still look like a bigger storm on a rural route. If the
+          forecast is ice with almost no accumulation, watch the low temperature more than the
+          inch line.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Snowfall calculator FAQ</h2>
+        <div class="faq">
+          <details>
+            <summary>How is snowfall calculated here?</summary>
+            <p>
+              The forecast's hourly snowfall for tomorrow is added up and shown in inches. The
+              snow day calculator then uses that total with overnight low (°F) and wind (mph) to
+              score closing and delay chances.
+            </p>
+          </details>
+          <details>
+            <summary>Is this snow day calculator accurate?</summary>
+            <p>
+              Inches alone do not close school. Two inches of powder on a salted city street is
+              not two inches of ice on a township road. Use the inch line as context under the
+              percentages, then wait for the district.
+            </p>
+          </details>
+          <details>
+            <summary>What time do schools announce snow days?</summary>
+            <p>
+              Many districts post between 5am and 6am, after they see what actually stuck
+              overnight — not just the snowfall map from the evening news.
+            </p>
+          </details>
+          <details>
+            <summary>Does a delay count as a snow day?</summary>
+            <p>
+              Usually no. A couple of inches plus a cold commute more often produces a delayed
+              start than a full cancellation. That is why delay chance is listed next to closing
+              chance.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p class="footer-heading">State calculators</p>
+        <ul class="footer-links">
+          <li><a href="../">Snow day calculator</a></li>
+          <li><a href="../snow-day-calculator/texas/">Texas snow day calculator</a></li>
+          <li><a href="../snow-day-calculator/ny/">New York snow day calculator</a></li>
+          <li><a href="../snow-day-calculator/california/">California snow day calculator</a></li>
+        </ul>
+        <p class="footer-heading">More</p>
+        <ul class="footer-links">
+          <li><a href="../snow-day-probability-calculator/">Snow day probability calculator</a></li>
+          <li><a href="./">Snowfall calculator</a></li>
+          <li><a href="../how-does-a-snow-day-calculator-work/">How does a snow day calculator work</a></li>
+        </ul>
+        <p class="footer-copy">Free snow day calculator. Not affiliated with any school district.</p>
+      </footer>
+    </div>
+    <script src="../assets/app.js"></script>
+  </body>
+</html>
