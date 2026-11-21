@@ -346,3 +346,131 @@ a:focus-visible {
     padding: 24px;
   }
 }
+/* ============================================================
+   样式层 v2 —— 追加在 style.css 最末尾
+   上面原有内容一行不动；不想要就整块删掉，立刻恢复原样
+   ============================================================ */
+
+/* ① 变量：覆盖上面那套，全站生效 */
+:root{
+  --bg:#f2f5fa; --text:#101b2c; --muted:#5a6a7e;
+  --primary:#14386f; --card:#fff;
+  --border:rgb(16 27 44 / .12);
+  --accent:#d98613;            /* 预留：以后给 ≥75% 用 */
+  --radius:14px; --wrap:960px; --space-section:56px;
+}
+
+/* ② 排版 */
+body{font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.15}
+h2{font-size:clamp(22px,3.4vw,30px);line-height:1.2}
+h3{font-size:19px}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.site-header p{font-size:1rem;max-width:52ch}
+
+/* ③ 首屏节奏 */
+.site-header{padding:28px 0 4px}
+.calc-section{margin-top:20px}
+
+/* ④ 表单：select 补上，跟 input 一样胖 */
+.field label{font-size:.95rem;margin-bottom:8px}
+.field input,.field select{
+  min-height:48px;padding:12px 14px;font-size:17px;
+  border:1px solid var(--border);border-radius:var(--radius);
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+.field input:focus,.field select:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgb(20 56 111 / .12);
+}
+.btn{
+  min-height:52px;border-radius:var(--radius);font-size:17px;
+  transition:background .15s ease,transform .15s ease;
+}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+
+/* ⑤ 结果卡：空态不再是 228px 大白块 */
+.result{
+  min-height:0;padding:24px;border-radius:var(--radius);
+  box-shadow:0 8px 24px rgb(16 27 44 / .07);
+}
+.result.is-empty{
+  padding:0;background:transparent;border:0;box-shadow:none;
+}
+.result.is-empty .result-placeholder{
+  padding:14px 0 0;font-size:15px;color:var(--muted);
+}
+
+/* ⑥ 记忆点：超大等宽数字，全站只有这一处夸张 */
+.result-metrics{gap:16px;margin-bottom:20px}
+.metric{padding:0;border:0;background:transparent}
+.metric-label{
+  text-transform:uppercase;letter-spacing:.06em;
+  font-size:12px;margin-bottom:6px;
+}
+.metric-value{font-variant-numeric:tabular-nums;letter-spacing:-.04em;line-height:1}
+.result-metrics .metric:first-child .metric-value{
+  font-size:clamp(44px,11vw,68px);color:var(--primary);
+}
+.result-metrics .metric:last-child .metric-value{
+  font-size:clamp(28px,7vw,40px);color:var(--muted);
+}
+.result-copy{font-size:16px}
+.result-stats,.result-source{font-size:14px;color:var(--muted)}
+
+/* ⑦ 长文收行宽，别成墙 */
+.prose p{max-width:66ch;margin-bottom:1.1em}
+.section{margin-top:var(--space-section)}
+
+/* ⑧ FAQ 手风琴：去卡片、细线分隔、右侧 + */
+.faq{gap:0}
+.faq details{
+  padding:0;background:transparent;border:0;border-radius:0;
+  border-bottom:1px solid var(--border);
+}
+.faq summary{
+  justify-content:space-between;gap:16px;padding:18px 0;font-size:17px;
+}
+.faq summary::after{
+  content:"+";flex:none;color:var(--muted);font-size:22px;line-height:1;
+}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 18px;margin:0;font-size:16px;color:var(--muted)}
+
+/* ⑨ 表格：接下来那两张表靠它 */
+.prose table,.section table{
+  width:100%;border-collapse:collapse;margin:0 0 24px;font-size:15px;
+}
+.prose th,.prose td,.section th,.section td{
+  text-align:left;padding:12px 10px;
+  border-bottom:1px solid var(--border);vertical-align:top;
+}
+.prose th,.section th{font-weight:600;color:var(--text)}
+.prose td,.section td{color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* ⑩ 页脚 */
+.site-footer{border-top:1px solid var(--border);font-size:14px}
+.footer-heading{
+  text-transform:uppercase;letter-spacing:.06em;
+  font-size:12px;color:var(--muted);
+}
+
+/* ⑪ 电脑端：输入和结果并排；手机保持单列 */
+@media (min-width:900px){
+  .calc-section{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:32px;align-items:start;
+  }
+  .calc-section:has(.result.is-empty){grid-template-columns:minmax(0,1fr)}
+  .calc-card,.result{padding:28px}
+}
+
+/* ⑫ 手机收尾 */
+@media (max-width:520px){
+  h2{font-size:22px}
+  .result{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;transform:none!important}
+}
